@@ -188,7 +188,6 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
@@ -246,12 +245,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id num.trees mtry min.node.size max.depth sample.fraction gpUtility acqOptimum inBounds Elapsed       Score
-#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.148 -0.04505913
-#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.183 -0.04104986
-#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   1.277 -0.03413417
-#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   1.163 -0.09730154
-#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.072 -0.09628701
-#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.751 -0.03053124
+#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.059 -0.04505913
+#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.099 -0.04104986
+#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   1.139 -0.03413417
+#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   1.058 -0.09730154
+#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.074 -0.09628701
+#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.657 -0.03053124
 #>    metric_optim_mean errorMessage
 #> 1:        0.04505913           NA
 #> 2:        0.04104986           NA
@@ -365,7 +364,6 @@ validator_results <- validator$execute()
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)

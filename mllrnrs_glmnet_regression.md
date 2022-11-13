@@ -229,12 +229,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id alpha gpUtility acqOptimum inBounds Elapsed       Score metric_optim_mean       lambda errorMessage
-#> 1:     0          1  0.70        NA      FALSE     TRUE   0.999 -0.03927487        0.03927487 0.0004916239           NA
-#> 2:     0          2  0.90        NA      FALSE     TRUE   1.013 -0.03926677        0.03926677 0.0003174538           NA
-#> 3:     0          3  0.65        NA      FALSE     TRUE   1.012 -0.03926382        0.03926382 0.0004005028           NA
-#> 4:     0          4  0.10        NA      FALSE     TRUE   1.010 -0.03924418        0.03924418 0.0021612791           NA
-#> 5:     0          5  0.45        NA      FALSE     TRUE   0.027 -0.03926592        0.03926592 0.0006968102           NA
-#> 6:     0          6  0.05        NA      FALSE     TRUE   0.031 -0.03923310        0.03923310 0.0029793717           NA
+#> 1:     0          1  0.70        NA      FALSE     TRUE   1.449 -0.03927487        0.03927487 0.0004916239           NA
+#> 2:     0          2  0.90        NA      FALSE     TRUE   1.446 -0.03926677        0.03926677 0.0003174538           NA
+#> 3:     0          3  0.65        NA      FALSE     TRUE   1.437 -0.03926382        0.03926382 0.0004005028           NA
+#> 4:     0          4  0.10        NA      FALSE     TRUE   1.456 -0.03924418        0.03924418 0.0021612791           NA
+#> 5:     0          5  0.45        NA      FALSE     TRUE   0.038 -0.03926592        0.03926592 0.0006968102           NA
+#> 6:     0          6  0.05        NA      FALSE     TRUE   0.040 -0.03923310        0.03923310 0.0029793717           NA
 #>      family type.measure standardize
 #> 1: gaussian          mse        TRUE
 #> 2: gaussian          mse        TRUE

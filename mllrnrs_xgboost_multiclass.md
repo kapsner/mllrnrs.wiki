@@ -245,12 +245,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed
-#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   2.277
-#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   2.827
-#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   2.459
-#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   2.403
-#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   1.533
-#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   1.710
+#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   2.038
+#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   2.468
+#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   2.144
+#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   2.114
+#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   1.377
+#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   1.597
 #>         Score metric_optim_mean nrounds errorMessage      objective eval_metric num_class
 #> 1: -1.0093139         1.0093139      51           NA multi:softprob    mlogloss         3
 #> 2: -0.9842567         0.9842567      34           NA multi:softprob    mlogloss         3
@@ -291,8 +291,6 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds      objective eval_metric
 #> 1: Fold1   0.4685501 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss

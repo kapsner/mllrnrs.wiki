@@ -189,7 +189,6 @@ tuner$set_data(
 
 tuner_results_grid <- tuner$execute(k = 3)
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
 #> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
 #> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
 #> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
@@ -242,12 +241,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed
-#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   1.751
-#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   1.764
-#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   1.929
-#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   1.902
-#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   0.881
-#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   0.846
+#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   1.702
+#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   1.705
+#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   1.728
+#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   1.721
+#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   0.817
+#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   0.831
 #>         Score metric_optim_mean nrounds errorMessage       objective eval_metric
 #> 1: -0.4089735         0.4089735      56           NA binary:logistic     logloss
 #> 2: -0.3970937         0.3970937      49           NA binary:logistic     logloss

@@ -229,12 +229,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id alpha gpUtility acqOptimum inBounds Elapsed      Score metric_optim_mean      lambda errorMessage
-#> 1:     0          1  0.70        NA      FALSE     TRUE   1.697 -0.4728578         0.4728578 0.003092562           NA
-#> 2:     0          2  0.90        NA      FALSE     TRUE   1.689 -0.4737550         0.4737550 0.002639842           NA
-#> 3:     0          3  0.65        NA      FALSE     TRUE   1.691 -0.4733064         0.4733064 0.003330451           NA
-#> 4:     0          4  0.10        NA      FALSE     TRUE   1.737 -0.4733064         0.4733064 0.017972493           NA
-#> 5:     0          5  0.45        NA      FALSE     TRUE   0.669 -0.4733064         0.4733064 0.003993887           NA
-#> 6:     0          6  0.05        NA      FALSE     TRUE   0.786 -0.4728578         0.4728578 0.022574498           NA
+#> 1:     0          1  0.70        NA      FALSE     TRUE   2.617 -0.4728578         0.4728578 0.003092562           NA
+#> 2:     0          2  0.90        NA      FALSE     TRUE   2.673 -0.4737550         0.4737550 0.002639842           NA
+#> 3:     0          3  0.65        NA      FALSE     TRUE   2.647 -0.4733064         0.4733064 0.003330451           NA
+#> 4:     0          4  0.10        NA      FALSE     TRUE   2.835 -0.4733064         0.4733064 0.017972493           NA
+#> 5:     0          5  0.45        NA      FALSE     TRUE   1.104 -0.4733064         0.4733064 0.003993887           NA
+#> 6:     0          6  0.05        NA      FALSE     TRUE   1.318 -0.4728578         0.4728578 0.022574498           NA
 #>         family type.measure standardize
 #> 1: multinomial        class        TRUE
 #> 2: multinomial        class        TRUE
