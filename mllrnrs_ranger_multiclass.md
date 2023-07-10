@@ -1,6 +1,6 @@
 - [Preprocessing](#preprocessing)
   - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurarions](#general-configurarions)
+  - [General Configurations](#general-configurations)
   - [Generate Training- and Test
     Data](#generate-training--and-test-data)
   - [Generate Training Data Folds](#generate-training-data-folds)
@@ -43,7 +43,7 @@ feature_cols <- colnames(dataset)[160:180]
 target_col <- "Class"
 ```
 
-## General Configurarions
+## General Configurations
 
 ``` r
 seed <- 123

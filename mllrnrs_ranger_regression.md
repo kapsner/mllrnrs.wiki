@@ -1,6 +1,6 @@
 - [Preprocessing](#preprocessing)
   - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurarions](#general-configurarions)
+  - [General Configurations](#general-configurations)
   - [Generate Training- and Test
     Data](#generate-training--and-test-data)
   - [Generate Training Data Folds](#generate-training-data-folds)
@@ -44,7 +44,7 @@ target_col <- "medv"
 cat_vars <- "chas"
 ```
 
-## General Configurarions
+## General Configurations
 
 ``` r
 seed <- 123
