@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -180,15 +166,16 @@ tuner$set_data(
 
 tuner_results_grid <- tuner$execute(k = 3)
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [==================>-----------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean      lambda alpha   family type.measure standardize
 #> 1:          1         0.1751825 0.094027663  0.70 binomial        class        TRUE
@@ -227,21 +214,22 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
-#>    Epoch setting_id alpha gpUtility acqOptimum inBounds Elapsed      Score metric_optim_mean      lambda errorMessage
-#> 1:     0          1  0.70        NA      FALSE     TRUE   1.294 -0.1751825         0.1751825 0.094027663           NA
-#> 2:     0          2  0.90        NA      FALSE     TRUE   1.333 -0.1788321         0.1788321 0.080262968           NA
-#> 3:     0          3  0.65        NA      FALSE     TRUE   1.288 -0.1788321         0.1788321 0.101260561           NA
-#> 4:     0          4  0.10        NA      FALSE     TRUE   1.292 -0.1751825         0.1751825 0.006282777           NA
-#> 5:     0          5  0.45        NA      FALSE     TRUE   0.040 -0.1751825         0.1751825 0.110644301           NA
-#> 6:     0          6  0.05        NA      FALSE     TRUE   0.047 -0.1751825         0.1751825 0.006551691           NA
-#>      family type.measure standardize
-#> 1: binomial        class        TRUE
-#> 2: binomial        class        TRUE
-#> 3: binomial        class        TRUE
-#> 4: binomial        class        TRUE
-#> 5: binomial        class        TRUE
-#> 6: binomial        class        TRUE
+#>    Epoch setting_id alpha gpUtility acqOptimum inBounds Elapsed      Score metric_optim_mean      lambda errorMessage   family
+#> 1:     0          1  0.70        NA      FALSE     TRUE   0.934 -0.1751825         0.1751825 0.094027663           NA binomial
+#> 2:     0          2  0.90        NA      FALSE     TRUE   0.971 -0.1788321         0.1788321 0.080262968           NA binomial
+#> 3:     0          3  0.65        NA      FALSE     TRUE   0.948 -0.1788321         0.1788321 0.101260561           NA binomial
+#> 4:     0          4  0.10        NA      FALSE     TRUE   0.931 -0.1751825         0.1751825 0.006282777           NA binomial
+#> 5:     0          5  0.45        NA      FALSE     TRUE   0.027 -0.1751825         0.1751825 0.110644301           NA binomial
+#> 6:     0          6  0.05        NA      FALSE     TRUE   0.030 -0.1751825         0.1751825 0.006551691           NA binomial
+#>    type.measure standardize
+#> 1:        class        TRUE
+#> 2:        class        TRUE
+#> 3:        class        TRUE
+#> 4:        class        TRUE
+#> 5:        class        TRUE
+#> 6:        class        TRUE
 ```
 
 ## k-Fold Cross Validation
@@ -275,6 +263,7 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance     alpha    lambda   family type.measure standardize
 #> 1: Fold1   0.8773136 0.7568403 0.1047508 binomial        class        TRUE
@@ -316,39 +305,40 @@ validator_results <- validator$execute()
 #> 
 #> CV fold: Fold1
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [==================>-----------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [==================>-----------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+#> Parameter settings [==================>-----------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
 head(validator_results)
 #>     fold performance     lambda alpha   family type.measure standardize
 #> 1: Fold1   0.8741407 0.00093823   0.7 binomial        class        TRUE
@@ -395,14 +385,15 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance alpha     lambda   family type.measure standardize
 #> 1: Fold1   0.8773136   0.9 0.08390173 binomial        class        TRUE
@@ -431,12 +422,13 @@ perf_glmnet <- mlexperiments::performance(
   type = "binary"
 )
 perf_glmnet
-#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr
-#> 1: Fold1   0.7656605 0.7656605 0.5841923   0.3333333   0.8860759 0.5909091 0.7291667 70 13 26  9 0.8860759 0.3333333
-#> 2: Fold2   0.7831873 0.7831873 0.5822704   0.3846154   0.8860759 0.6250000 0.7446809 70 15 24  9 0.8860759 0.3846154
-#> 3: Fold3   0.7627394 0.7627394 0.5747411   0.3589744   0.8607595 0.5600000 0.7311828 68 14 25 11 0.8607595 0.3589744
-#>          fnr       fpr    bbrier       acc        ce     fbeta
-#> 1: 0.6666667 0.1139241 0.1831706 0.7033898 0.2966102 0.4262295
-#> 2: 0.6153846 0.1139241 0.1786208 0.7203390 0.2796610 0.4761905
-#> 3: 0.6410256 0.1392405 0.1861673 0.6949153 0.3050847 0.4375000
+#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr       fnr
+#> 1: Fold1   0.7656605 0.7656605 0.5841923   0.3333333   0.8860759 0.5909091 0.7291667 70 13 26  9 0.8860759 0.3333333 0.6666667
+#> 2: Fold2   0.7831873 0.7831873 0.5822704   0.3846154   0.8860759 0.6250000 0.7446809 70 15 24  9 0.8860759 0.3846154 0.6153846
+#> 3: Fold3   0.7627394 0.7627394 0.5747411   0.3589744   0.8607595 0.5600000 0.7311828 68 14 25 11 0.8607595 0.3589744 0.6410256
+#>          fpr    bbrier       acc        ce     fbeta
+#> 1: 0.1139241 0.1831706 0.7033898 0.2966102 0.4262295
+#> 2: 0.1139241 0.1786208 0.7203390 0.2796610 0.4761905
+#> 3: 0.1392405 0.1861673 0.6949153 0.3050847 0.4375000
+#>
 ```

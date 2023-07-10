@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -55,6 +41,7 @@ dataset <- BostonHousing |>
 
 feature_cols <- colnames(dataset)[1:13]
 target_col <- "medv"
+cat_vars <- "chas"
 ```
 
 ## General Configurarions
@@ -88,15 +75,13 @@ data_split <- splitTools::partition(
   seed = seed
 )
 
-train_x <- model.matrix(
-  ~ -1 + .,
+train_x <- data.matrix(
   dataset[data_split$train, .SD, .SDcols = feature_cols]
 )
 train_y <- log(dataset[data_split$train, get(target_col)])
 
 
-test_x <- model.matrix(
-  ~ -1 + .,
+test_x <- data.matrix(
   dataset[data_split$test, .SD, .SDcols = feature_cols]
 )
 test_y <- log(dataset[data_split$test, get(target_col)])
@@ -177,7 +162,8 @@ tuner$split_type <- "stratified"
 
 tuner$set_data(
   x = train_x,
-  y = train_y
+  y = train_y,
+  cat_vars = cat_vars
 )
 
 tuner_results_grid <- tuner$execute(k = 3)
@@ -188,33 +174,35 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Regression: using 'mean squared error' as optimization metric.
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean num.trees mtry min.node.size max.depth sample.fraction
-#> 1:          1        0.04574330       500    2             9         5             0.5
-#> 2:          2        0.04111241       500    2             5         5             0.8
-#> 3:          3        0.03470361       500    4             9         9             0.5
-#> 4:          4        0.09682399      1000    2             9         1             0.5
-#> 5:          5        0.09707339       500    2             9         1             0.8
-#> 6:          6        0.03058833      1000    6             1         9             0.5
+#> 1:          1        0.04406585       500    2             9         5             0.5
+#> 2:          2        0.03987001       500    2             5         5             0.8
+#> 3:          3        0.03405954       500    4             9         9             0.5
+#> 4:          4        0.09531892      1000    2             9         1             0.5
+#> 5:          5        0.09497929       500    2             9         1             0.8
+#> 6:          6        0.03046036      1000    6             1         9             0.5
 ```
 
 ### Bayesian Optimization
@@ -237,27 +225,29 @@ tuner$split_type <- "stratified"
 
 tuner$set_data(
   x = train_x,
-  y = train_y
+  y = train_y,
+  cat_vars = cat_vars
 )
 
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id num.trees mtry min.node.size max.depth sample.fraction gpUtility acqOptimum inBounds Elapsed       Score
-#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.059 -0.04505913
-#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.099 -0.04104986
-#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   1.139 -0.03413417
-#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   1.058 -0.09730154
-#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.074 -0.09628701
-#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.657 -0.03053124
+#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.013 -0.04356188
+#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.035 -0.03848441
+#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   1.064 -0.03375279
+#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   0.994 -0.09582667
+#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.070 -0.09470805
+#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.690 -0.03014795
 #>    metric_optim_mean errorMessage
-#> 1:        0.04505913           NA
-#> 2:        0.04104986           NA
-#> 3:        0.03413417           NA
-#> 4:        0.09730154           NA
-#> 5:        0.09628701           NA
-#> 6:        0.03053124           NA
+#> 1:        0.04356188           NA
+#> 2:        0.03848441           NA
+#> 3:        0.03375279           NA
+#> 4:        0.09582667           NA
+#> 5:        0.09470805           NA
+#> 6:        0.03014795           NA
 ```
 
 ## k-Fold Cross Validation
@@ -279,7 +269,8 @@ validator$return_models <- return_models
 
 validator$set_data(
   x = train_x,
-  y = train_y
+  y = train_y,
+  cat_vars = cat_vars
 )
 
 validator_results <- validator$execute()
@@ -289,11 +280,12 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction
-#> 1: Fold1  0.04075269       100    9             1         9               1
-#> 2: Fold2  0.05641117       100    9             1         9               1
-#> 3: Fold3  0.04153513       100    9             1         9               1
+#> 1: Fold1  0.04028795       100    9             1         9               1
+#> 2: Fold2  0.05592193       100    9             1         9               1
+#> 3: Fold3  0.04012856       100    9             1         9               1
 ```
 
 ## Nested Cross Validation
@@ -321,7 +313,8 @@ validator$return_models <- return_models
 
 validator$set_data(
   x = train_x,
-  y = train_y
+  y = train_y,
+  cat_vars = cat_vars
 )
 
 validator_results <- validator$execute()
@@ -336,25 +329,26 @@ validator_results <- validator$execute()
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
@@ -364,55 +358,59 @@ validator_results <- validator$execute()
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Regression: using 'mean squared error' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Regression: using 'mean squared error' as optimization metric.
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction
-#> 1: Fold1  0.04515353      1000    6             1         9             0.5
-#> 2: Fold2  0.04907584       500    4             9         9             0.8
-#> 3: Fold3  0.04452042      1000    6             1         9             0.5
+#> 1: Fold1   0.0444887      1000    6             1         9             0.5
+#> 2: Fold2   0.0481817       500    4             9         9             0.8
+#> 3: Fold3   0.0442502      1000    6             1         9             0.5
 ```
 
 ### Inner Bayesian Optimization
@@ -442,7 +440,8 @@ validator$return_models <- TRUE
 
 validator$set_data(
   x = train_x,
-  y = train_y
+  y = train_y,
+  cat_vars = cat_vars
 )
 
 validator_results <- validator$execute()
@@ -452,19 +451,20 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction
-#> 1: Fold1  0.04537748       367    4             5         9       0.8388299
-#> 2: Fold2  0.04954528      1000    6             1         9       0.5000000
-#> 3: Fold3  0.04099784       604    9             4         9       0.9851671
+#> 1: Fold1  0.04142935       640    7             1         9       0.7460504
+#> 2: Fold2  0.05358418       100    9             1         9       1.0000000
+#> 3: Fold3  0.04264248       367    4             5         9       0.8388297
 ```
 
 ## Holdout Test Dataset Performance
@@ -489,7 +489,7 @@ perf_ranger <- mlexperiments::performance(
 )
 perf_ranger
 #>    model performance        mse        msle       mae       mape      rmse      rmsle       rsq      sse
-#> 1: Fold1  0.04208104 0.02762492 0.001770814 0.1129822 0.03784164 0.1662075 0.04208104 0.8203235 4.281862
-#> 2: Fold2  0.04370764 0.02786184 0.001910357 0.1209384 0.04145204 0.1669187 0.04370764 0.8187825 4.318585
-#> 3: Fold3  0.03894118 0.02291207 0.001516415 0.1066554 0.03637168 0.1513673 0.03894118 0.8509765 3.551371
+#> 1: Fold1  0.04145400 0.02627203 0.001718434 0.1125978 0.03799847 0.1620865 0.04145400 0.8291229 4.072165
+#> 2: Fold2  0.04849306 0.03319570 0.002351577 0.1270962 0.04379366 0.1821969 0.04849306 0.7840903 5.145334
+#> 3: Fold3  0.03827309 0.02222906 0.001464829 0.1067541 0.03631993 0.1490941 0.03827309 0.8554189 3.445504
 ```

@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -199,41 +185,40 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
-#> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score 22.450000
 #> [LightGBM] [Info] Start training from score 22.655319
 #> [LightGBM] [Info] Start training from score 22.592704
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth
 #> 1:          1          13.59085      85              0.6              0.6                4           0.2         18        -1
@@ -279,6 +264,7 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves gpUtility acqOptimum inBounds
 #> 1:     0          1              0.6              0.6                4           0.2         18        NA      FALSE     TRUE
@@ -288,12 +274,12 @@ head(tuner_results_bayesian)
 #> 5:     0          5              1.0              0.6                6           0.2         18        NA      FALSE     TRUE
 #> 6:     0          6              1.0              1.0                8           0.1         14        NA      FALSE     TRUE
 #>    Elapsed     Score metric_optim_mean nrounds errorMessage max_depth verbose  objective metric
-#> 1:   1.103 -13.59085          13.59085      85           NA        -1      -1 regression     l2
-#> 2:   1.066 -13.75483          13.75483      55           NA        -1      -1 regression     l2
-#> 3:   1.050 -21.08526          21.08526      58           NA        -1      -1 regression     l2
-#> 4:   1.094 -13.31343          13.31343      92           NA        -1      -1 regression     l2
-#> 5:   0.110 -13.86649          13.86649      80           NA        -1      -1 regression     l2
-#> 6:   0.125 -14.58646          14.58646     100           NA        -1      -1 regression     l2
+#> 1:   1.081 -13.59085          13.59085      85           NA        -1      -1 regression     l2
+#> 2:   1.072 -13.75483          13.75483      55           NA        -1      -1 regression     l2
+#> 3:   1.044 -21.08526          21.08526      58           NA        -1      -1 regression     l2
+#> 4:   1.126 -13.31343          13.31343      92           NA        -1      -1 regression     l2
+#> 5:   0.104 -13.86649          13.86649      80           NA        -1      -1 regression     l2
+#> 6:   0.106 -14.58646          14.58646     100           NA        -1      -1 regression     l2
 ```
 
 ## k-Fold Cross Validation
@@ -327,6 +313,7 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.1572748              0.6              0.8                2           0.2         10      34        -1      -1
@@ -386,33 +373,35 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
+#> 
+#> 
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
 #> 
-#> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score 22.387821
 #> [LightGBM] [Info] Start training from score 22.485257
 #> [LightGBM] [Info] Start training from score 22.476923
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
@@ -423,44 +412,44 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score 22.517722
 #> [LightGBM] [Info] Start training from score 22.641401
 #> [LightGBM] [Info] Start training from score 22.809677
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> [LightGBM] [Info] Start training from score 22.496129
 #> [LightGBM] [Info] Start training from score 22.728387
 #> [LightGBM] [Info] Start training from score 22.553846
@@ -476,33 +465,32 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score 22.496129
 #> [LightGBM] [Info] Start training from score 22.728387
 #> [LightGBM] [Info] Start training from score 22.553846
-#> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> [LightGBM] [Info] Start training from score 22.496129
-#> [LightGBM] [Info] Start training from score 22.728387
-#> [LightGBM] [Info] Start training from score 22.553846
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> [LightGBM] [Info] Start training from score 22.496129
-#> [LightGBM] [Info] Start training from score 22.728387
-#> [LightGBM] [Info] Start training from score 22.553846
-#> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score 22.496129
 #> [LightGBM] [Info] Start training from score 22.728387
 #> [LightGBM] [Info] Start training from score 22.553846
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score 22.496129
 #> [LightGBM] [Info] Start training from score 22.728387
 #> [LightGBM] [Info] Start training from score 22.553846
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score 22.496129
 #> [LightGBM] [Info] Start training from score 22.728387
 #> [LightGBM] [Info] Start training from score 22.553846
+#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
+#> 
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> [LightGBM] [Info] Start training from score 22.496129
+#> [LightGBM] [Info] Start training from score 22.728387
+#> [LightGBM] [Info] Start training from score 22.553846
+#> 
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+#> [LightGBM] [Info] Start training from score 22.496129
+#> [LightGBM] [Info] Start training from score 22.728387
+#> [LightGBM] [Info] Start training from score 22.553846
+
 head(validator_results)
 #>     fold performance nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth verbose
 #> 1: Fold1   0.1856914      99              0.8              0.8                4           0.1          2        -1      -1
@@ -553,14 +541,15 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.1972673        1.0000000        0.2000000                7     0.1000000          2     100        -1      -1

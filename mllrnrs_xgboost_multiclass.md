@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -190,14 +176,15 @@ tuner$set_data(
 
 tuner_results_grid <- tuner$execute(k = 3)
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean nrounds subsample colsample_bytree min_child_weight learning_rate max_depth      objective
 #> 1:          1         1.0107788      27       0.6              0.8                5           0.2         1 multi:softprob
@@ -243,14 +230,15 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed
-#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   2.038
-#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   2.468
-#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   2.144
-#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   2.114
-#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   1.377
-#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   1.597
+#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   1.934
+#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   2.181
+#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   2.060
+#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   2.057
+#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   1.422
+#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   1.505
 #>         Score metric_optim_mean nrounds errorMessage      objective eval_metric num_class
 #> 1: -1.0093139         1.0093139      51           NA multi:softprob    mlogloss         3
 #> 2: -0.9842567         0.9842567      34           NA multi:softprob    mlogloss         3
@@ -291,11 +279,14 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds      objective eval_metric
 #> 1: Fold1   0.4685501 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
 #> 2: Fold2   0.4179775 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
-#> 3: Fold3   0.4742718 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
+#> 3: Fold3   0.4718162 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
 #>    num_class
 #> 1:         3
 #> 2:         3
@@ -336,36 +327,37 @@ validator_results <- validator$execute()
 #> 
 #> CV fold: Fold1
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
 head(validator_results)
 #>     fold performance nrounds subsample colsample_bytree min_child_weight learning_rate max_depth      objective eval_metric
 #> 1: Fold1   0.4304667      30       0.8              0.8                5           0.1         5 multi:softprob    mlogloss
@@ -416,18 +408,19 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds      objective eval_metric
 #> 1: Fold1   0.4607781 0.7285277        0.8178568                1     0.1099728        10      18 multi:softprob    mlogloss
-#> 2: Fold2   0.4268967 0.5584953        0.7346893                1     0.1099728        10      23 multi:softprob    mlogloss
+#> 2: Fold2   0.4306211 0.5578915        0.7352097                1     0.1099728        10      24 multi:softprob    mlogloss
 #> 3: Fold3   0.4464739 0.5001911        0.8708509                1     0.1099728        10      19 multi:softprob    mlogloss
 #>    num_class
 #> 1:         3
@@ -457,6 +450,6 @@ perf_xgboost <- mlexperiments::performance(
 perf_xgboost
 #>    model performance
 #> 1: Fold1   0.4628262
-#> 2: Fold2   0.4436386
+#> 2: Fold2   0.4503222
 #> 3: Fold3   0.4535445
 ```

@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -209,7 +195,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
@@ -217,7 +203,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -226,7 +212,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
@@ -236,7 +222,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -0.676887
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
@@ -244,7 +230,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
@@ -252,7 +238,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
@@ -260,13 +246,14 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.329670 -> initscore=-0.709676
 #> [LightGBM] [Info] Start training from score -0.709676
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336957 -> initscore=-0.676887
 #> [LightGBM] [Info] Start training from score -0.676887
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth
 #> 1:          1         0.4270896      15              0.6              0.6                4           0.2         18        -1
@@ -312,6 +299,7 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves gpUtility acqOptimum inBounds
 #> 1:     0          1              0.6              0.6                4           0.2         18        NA      FALSE     TRUE
@@ -321,12 +309,12 @@ head(tuner_results_bayesian)
 #> 5:     0          5              1.0              0.6                6           0.2         18        NA      FALSE     TRUE
 #> 6:     0          6              1.0              1.0                8           0.1         14        NA      FALSE     TRUE
 #>    Elapsed      Score metric_optim_mean nrounds errorMessage max_depth verbose objective         metric
-#> 1:   0.999 -0.4270896         0.4270896      15           NA        -1      -1    binary binary_logloss
-#> 2:   0.985 -0.3978536         0.3978536      14           NA        -1      -1    binary binary_logloss
-#> 3:   1.049 -0.4011304         0.4011304      95           NA        -1      -1    binary binary_logloss
-#> 4:   1.021 -0.4021737         0.4021737      30           NA        -1      -1    binary binary_logloss
-#> 5:   0.048 -0.4034704         0.4034704      14           NA        -1      -1    binary binary_logloss
-#> 6:   0.056 -0.3955430         0.3955430      28           NA        -1      -1    binary binary_logloss
+#> 1:   0.972 -0.4270896         0.4270896      15           NA        -1      -1    binary binary_logloss
+#> 2:   0.951 -0.3978536         0.3978536      14           NA        -1      -1    binary binary_logloss
+#> 3:   0.974 -0.4011304         0.4011304      95           NA        -1      -1    binary binary_logloss
+#> 4:   0.971 -0.4021737         0.4021737      30           NA        -1      -1    binary binary_logloss
+#> 5:   0.039 -0.4034704         0.4034704      14           NA        -1      -1    binary binary_logloss
+#> 6:   0.045 -0.3955430         0.3955430      28           NA        -1      -1    binary binary_logloss
 ```
 
 ## k-Fold Cross Validation
@@ -360,6 +348,7 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.8683236        0.4344866                1                2           0.1          5      38        -1      -1
@@ -438,46 +427,6 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -487,74 +436,9 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
+#> 
+#> 
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
@@ -562,8 +446,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> 
-#> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -573,108 +456,8 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
@@ -682,7 +465,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
@@ -691,7 +474,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -0.705570
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -729,44 +512,6 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -775,72 +520,6 @@ validator_results <- validator$execute()
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
@@ -856,96 +535,9 @@ validator_results <- validator$execute()
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
@@ -953,7 +545,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
 #> [LightGBM] [Info] Start training from score -0.705570
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.327869 -> initscore=-0.717840
 #> [LightGBM] [Info] Start training from score -0.717840
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.330579 -> initscore=-0.705570
@@ -962,8 +554,8 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -0.705570
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -999,37 +591,6 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -1038,63 +599,6 @@ validator_results <- validator$execute()
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
@@ -1103,7 +607,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
@@ -1113,82 +617,8 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
 #> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
-#> [LightGBM] [Warning] No further splits with positive gain, best gain: -inf
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.341463 -> initscore=-0.656780
@@ -1196,13 +626,14 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.333333 -> initscore=-0.693147
 #> [LightGBM] [Info] Start training from score -0.693147
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.341463 -> initscore=-0.656780
 #> [LightGBM] [Info] Start training from score -0.656780
 #> [LightGBM] [Info] [binary:BoostFromScore]: pavg=0.336066 -> initscore=-0.680877
 #> [LightGBM] [Info] Start training from score -0.680877
+
 head(validator_results)
 #>     fold performance nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth verbose
 #> 1: Fold1   0.8572184      72              0.8              0.8                4           0.1          2        -1      -1
@@ -1253,14 +684,15 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.8572184              0.8        0.8000000                4           0.1          2      72        -1      -1
@@ -1293,12 +725,12 @@ perf_lightgbm <- mlexperiments::performance(
   type = "binary"
 )
 perf_lightgbm
-#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr
-#> 1: Fold1   0.8075300 0.8075300 0.6470427   0.4871795   0.8607595 0.6333333 0.7727273 68 19 20 11 0.8607595 0.4871795
-#> 2: Fold2   0.7695553 0.7695553 0.5825168   0.3846154   0.8987342 0.6521739 0.7473684 71 15 24  8 0.8987342 0.3846154
-#> 3: Fold3   0.7914638 0.7914638 0.6164725   0.4615385   0.8734177 0.6428571 0.7666667 69 18 21 10 0.8734177 0.4615385
-#>          fnr       fpr    bbrier       acc        ce     fbeta
-#> 1: 0.5128205 0.1392405 0.1632361 0.7372881 0.2627119 0.5507246
-#> 2: 0.6153846 0.1012658 0.1851544 0.7288136 0.2711864 0.4838710
-#> 3: 0.5384615 0.1265823 0.1741526 0.7372881 0.2627119 0.5373134
+#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr       fnr
+#> 1: Fold1   0.8075300 0.8075300 0.6470427   0.4871795   0.8607595 0.6333333 0.7727273 68 19 20 11 0.8607595 0.4871795 0.5128205
+#> 2: Fold2   0.7695553 0.7695553 0.5825168   0.3846154   0.8987342 0.6521739 0.7473684 71 15 24  8 0.8987342 0.3846154 0.6153846
+#> 3: Fold3   0.7914638 0.7914638 0.6164725   0.4615385   0.8734177 0.6428571 0.7666667 69 18 21 10 0.8734177 0.4615385 0.5384615
+#>          fpr    bbrier       acc        ce     fbeta
+#> 1: 0.1392405 0.1632361 0.7372881 0.2627119 0.5507246
+#> 2: 0.1012658 0.1851544 0.7288136 0.2711864 0.4838710
+#> 3: 0.1265823 0.1741526 0.7372881 0.2627119 0.5373134
 ```

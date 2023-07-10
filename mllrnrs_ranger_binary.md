@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -188,26 +174,26 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Classification: using 'classification error rate' as optimization metric.
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean num.trees mtry min.node.size max.depth sample.fraction probability
 #> 1:          1         0.1750403       500    2             9         5             0.5        TRUE
@@ -244,14 +230,15 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id num.trees mtry min.node.size max.depth sample.fraction gpUtility acqOptimum inBounds Elapsed      Score
-#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.091 -0.1749597
-#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.158 -0.1748792
-#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   1.159 -0.1786634
-#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   1.127 -0.2407407
-#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.088 -0.2335749
-#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.381 -0.1785829
+#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   1.005 -0.1749597
+#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   1.008 -0.1748792
+#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   0.995 -0.1786634
+#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE   0.987 -0.2407407
+#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   0.090 -0.2335749
+#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE   0.332 -0.1785829
 #>    metric_optim_mean errorMessage probability
 #> 1:         0.1749597         <NA>        TRUE
 #> 2:         0.1748792         <NA>        TRUE
@@ -290,6 +277,7 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability
 #> 1: Fold1   0.8730830      1000    2             9         9             0.5        TRUE
@@ -337,26 +325,26 @@ validator_results <- validator$execute()
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
@@ -366,52 +354,54 @@ validator_results <- validator$execute()
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #>  Classification: using 'classification error rate' as optimization metric.
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #>  Classification: using 'classification error rate' as optimization metric.
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability
 #> 1: Fold1   0.8714966      1000    6             1         9             0.5        TRUE
@@ -456,14 +446,15 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability
 #> 1: Fold1   0.8754627      1000    6             1         9             0.5        TRUE
@@ -492,12 +483,12 @@ perf_ranger <- mlexperiments::performance(
   type = "binary"
 )
 perf_ranger
-#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr
-#> 1: Fold1   0.7874067 0.7874067 0.6119292   0.4615385   0.8481013 0.6000000 0.7613636 67 18 21 12 0.8481013 0.4615385
-#> 2: Fold2   0.7802661 0.7802661 0.5977887   0.4615385   0.8860759 0.6666667 0.7692308 70 18 21  9 0.8860759 0.4615385
-#> 3: Fold3   0.7831873 0.7831873 0.6174674   0.4615385   0.8354430 0.5806452 0.7586207 66 18 21 13 0.8354430 0.4615385
-#>          fnr       fpr    bbrier       acc        ce     fbeta
-#> 1: 0.5384615 0.1518987 0.1735079 0.7203390 0.2796610 0.5217391
-#> 2: 0.5384615 0.1139241 0.1838647 0.7457627 0.2542373 0.5454545
-#> 3: 0.5384615 0.1645570 0.1754549 0.7118644 0.2881356 0.5142857
+#>    model performance       auc     prauc sensitivity specificity       ppv       npv tn tp fn fp       tnr       tpr       fnr
+#> 1: Fold1   0.7874067 0.7874067 0.6119292   0.4615385   0.8481013 0.6000000 0.7613636 67 18 21 12 0.8481013 0.4615385 0.5384615
+#> 2: Fold2   0.7802661 0.7802661 0.5977887   0.4615385   0.8860759 0.6666667 0.7692308 70 18 21  9 0.8860759 0.4615385 0.5384615
+#> 3: Fold3   0.7831873 0.7831873 0.6174674   0.4615385   0.8354430 0.5806452 0.7586207 66 18 21 13 0.8354430 0.4615385 0.5384615
+#>          fpr    bbrier       acc        ce     fbeta
+#> 1: 0.1518987 0.1735079 0.7203390 0.2796610 0.5217391
+#> 2: 0.1139241 0.1838647 0.7457627 0.2542373 0.5454545
+#> 3: 0.1645570 0.1754549 0.7118644 0.2881356 0.5142857
 ```

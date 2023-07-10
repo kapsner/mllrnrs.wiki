@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurarions](#general-configurarions)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -201,7 +187,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [==================>-----------------------------------------------------------------------------] 2/10 ( 20%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -212,7 +198,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -223,7 +209,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -234,7 +220,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -245,7 +231,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -256,7 +242,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -267,7 +253,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -278,7 +264,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -289,7 +275,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -299,6 +285,7 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> [LightGBM] [Info] Start training from score -1.422637
 #> [LightGBM] [Info] Start training from score -1.428239
 #> [LightGBM] [Info] Start training from score -0.655482
+
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth
 #> 1:          1         0.1353093      33              0.6              0.6                4           0.2         18        -1
@@ -344,6 +331,7 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
 #>    Epoch setting_id bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves gpUtility acqOptimum inBounds
 #> 1:     0          1              0.6              0.6                4           0.2         18        NA      FALSE     TRUE
@@ -353,12 +341,12 @@ head(tuner_results_bayesian)
 #> 5:     0          5              1.0              0.6                6           0.2         18        NA      FALSE     TRUE
 #> 6:     0          6              1.0              1.0                8           0.1         14        NA      FALSE     TRUE
 #>    Elapsed      Score metric_optim_mean nrounds errorMessage max_depth verbose  objective        metric num_class
-#> 1:   1.398 -0.1353093         0.1353093      33           NA        -1      -1 multiclass multi_logloss         3
-#> 2:   1.427 -0.1282925         0.1282925      59           NA        -1      -1 multiclass multi_logloss         3
-#> 3:   1.376 -0.2360723         0.2360723     100           NA        -1      -1 multiclass multi_logloss         3
-#> 4:   1.602 -0.1298904         0.1298904      71           NA        -1      -1 multiclass multi_logloss         3
-#> 5:   0.400 -0.1357692         0.1357692      32           NA        -1      -1 multiclass multi_logloss         3
-#> 6:   0.638 -0.1313455         0.1313455      64           NA        -1      -1 multiclass multi_logloss         3
+#> 1:   1.283 -0.1353093         0.1353093      33           NA        -1      -1 multiclass multi_logloss         3
+#> 2:   1.300 -0.1282925         0.1282925      59           NA        -1      -1 multiclass multi_logloss         3
+#> 3:   1.277 -0.2360723         0.2360723     100           NA        -1      -1 multiclass multi_logloss         3
+#> 4:   1.460 -0.1298904         0.1298904      71           NA        -1      -1 multiclass multi_logloss         3
+#> 5:   0.360 -0.1357692         0.1357692      32           NA        -1      -1 multiclass multi_logloss         3
+#> 6:   0.561 -0.1313455         0.1313455      64           NA        -1      -1 multiclass multi_logloss         3
 ```
 
 ## k-Fold Cross Validation
@@ -390,11 +378,12 @@ validator_results <- validator$execute()
 #> CV fold: Fold1
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.9674260              0.8              0.6                8           0.1         14      66        -1      -1
@@ -459,7 +448,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -470,7 +459,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -481,7 +470,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -492,7 +481,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -503,7 +492,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -514,7 +503,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -525,7 +514,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -536,7 +525,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -548,7 +537,16 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
+#> [LightGBM] [Info] Start training from score -1.423260
+#> [LightGBM] [Info] Start training from score -1.427452
+#> [LightGBM] [Info] Start training from score -0.655556
+#> [LightGBM] [Info] Start training from score -1.428460
+#> [LightGBM] [Info] Start training from score -1.420092
+#> [LightGBM] [Info] Start training from score -0.656564
+#> [LightGBM] [Info] Start training from score -1.422251
+#> [LightGBM] [Info] Start training from score -1.426444
+#> [LightGBM] [Info] Start training from score -0.656491
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -559,7 +557,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -570,7 +568,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -581,7 +579,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -592,7 +590,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -603,7 +601,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -614,7 +612,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -625,7 +623,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -636,18 +634,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> [LightGBM] [Info] Start training from score -1.423260
-#> [LightGBM] [Info] Start training from score -1.427452
-#> [LightGBM] [Info] Start training from score -0.655556
-#> [LightGBM] [Info] Start training from score -1.428460
-#> [LightGBM] [Info] Start training from score -1.420092
-#> [LightGBM] [Info] Start training from score -0.656564
-#> [LightGBM] [Info] Start training from score -1.422251
-#> [LightGBM] [Info] Start training from score -1.426444
-#> [LightGBM] [Info] Start training from score -0.656491
-#> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score -1.423260
 #> [LightGBM] [Info] Start training from score -1.427452
 #> [LightGBM] [Info] Start training from score -0.655556
@@ -659,8 +646,17 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+#> [LightGBM] [Info] Start training from score -1.421241
+#> [LightGBM] [Info] Start training from score -1.429645
+#> [LightGBM] [Info] Start training from score -0.655482
+#> [LightGBM] [Info] Start training from score -1.424424
+#> [LightGBM] [Info] Start training from score -1.428634
+#> [LightGBM] [Info] Start training from score -0.654471
+#> [LightGBM] [Info] Start training from score -1.422251
+#> [LightGBM] [Info] Start training from score -1.426444
+#> [LightGBM] [Info] Start training from score -0.656491
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -671,7 +667,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -682,7 +678,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -693,7 +689,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -704,7 +700,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -715,7 +711,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -726,7 +722,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -737,7 +733,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -748,7 +744,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
 #> 
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
 #> [LightGBM] [Info] Start training from score -1.421241
 #> [LightGBM] [Info] Start training from score -1.429645
 #> [LightGBM] [Info] Start training from score -0.655482
@@ -758,17 +754,7 @@ validator_results <- validator$execute()
 #> [LightGBM] [Info] Start training from score -1.422251
 #> [LightGBM] [Info] Start training from score -1.426444
 #> [LightGBM] [Info] Start training from score -0.656491
-#> 
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
-#> [LightGBM] [Info] Start training from score -1.421241
-#> [LightGBM] [Info] Start training from score -1.429645
-#> [LightGBM] [Info] Start training from score -0.655482
-#> [LightGBM] [Info] Start training from score -1.424424
-#> [LightGBM] [Info] Start training from score -1.428634
-#> [LightGBM] [Info] Start training from score -0.654471
-#> [LightGBM] [Info] Start training from score -1.422251
-#> [LightGBM] [Info] Start training from score -1.426444
-#> [LightGBM] [Info] Start training from score -0.656491
+
 head(validator_results)
 #>     fold performance nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth verbose
 #> 1: Fold1   0.9674260      62              0.8              0.6                8           0.1         14        -1      -1
@@ -777,7 +763,6 @@ head(validator_results)
 #>     objective        metric num_class
 #> 1: multiclass multi_logloss         3
 #> 2: multiclass multi_logloss         3
-#> 3: multiclass multi_logloss         3
 ```
 
 ### Inner Bayesian Optimization
@@ -819,14 +804,15 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [====================================================================>-----------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
 #> 1: Fold1   0.9727424        0.2000000        0.2559232                2     0.1992638         20      52        -1      -1
