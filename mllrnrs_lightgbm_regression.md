@@ -1,26 +1,8 @@
-- [Preprocessing](#preprocessing)
-  - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurations](#general-configurations)
-  - [Generate Training- and Test
-    Data](#generate-training--and-test-data)
-  - [Generate Training Data Folds](#generate-training-data-folds)
-- [Experiments](#experiments)
-  - [Prepare Experiments](#prepare-experiments)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-    - [Grid Search](#grid-search)
-    - [Bayesian Optimization](#bayesian-optimization)
-  - [k-Fold Cross Validation](#k-fold-cross-validation)
-  - [Nested Cross Validation](#nested-cross-validation)
-    - [Inner Grid Search](#inner-grid-search)
-    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
-  - [Holdout Test Dataset
-    Performance](#holdout-test-dataset-performance)
-    - [Predict Outcome in Holdout Test
-      Dataset](#predict-outcome-in-holdout-test-dataset)
-    - [Evaluate Performance on Holdout Test
-      Dataset](#evaluate-performance-on-holdout-test-dataset)
+# lightgbm: Regression
+
 
 ``` r
+# nolint start
 library(mlexperiments)
 library(mllrnrs)
 ```
@@ -582,8 +564,14 @@ perf_lightgbm <- mlexperiments::performance(
   type = "regression"
 )
 perf_lightgbm
-#>    model performance       mse       msle      mae      mape     rmse     rmsle       rsq      sse
-#> 1: Fold1   0.1593611 16.258140 0.02539596 2.700096 0.1230206 4.032138 0.1593611 0.7945966 2520.012
-#> 2: Fold2   0.1720557 12.614833 0.02960318 2.629003 0.1329465 3.551737 0.1720557 0.8406257 1955.299
-#> 3: Fold3   0.1424064  9.666178 0.02027958 2.226562 0.1101779 3.109048 0.1424064 0.8778787 1498.258
+#>     model performance      SSE       MSE     RMSE    MEDSE      SAE      MAE    MEDAE       RSQ    EXPVAR      RRSE       RAE      MAPE
+#>    <char>       <num>    <num>     <num>    <num>    <num>    <num>    <num>    <num>     <num>     <num>     <num>     <num>     <num>
+#> 1:  Fold1   0.1593611 2520.012 16.258140 4.032138 4.017770 418.5148 2.700096 2.004438 0.7945966 0.6911933 0.4532145 0.4109793 0.1230206
+#> 2:  Fold2   0.1720557 1955.299 12.614833 3.551737 3.471434 407.4954 2.629003 1.863178 0.8406257 0.7344607 0.3992171 0.4001583 0.1329465
+#> 3:  Fold3   0.1424064 1498.258  9.666178 3.109048 1.945550 345.1170 2.226562 1.394830 0.8778787 0.7626673 0.3494586 0.3389031 0.1101779
+#>    KendallTau SpearmanRho
+#>         <num>       <num>
+#> 1:  0.7422895   0.9026361
+#> 2:  0.7275269   0.8866550
+#> 3:  0.7836888   0.9280580
 ```

@@ -1,26 +1,8 @@
-- [Preprocessing](#preprocessing)
-  - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurations](#general-configurations)
-  - [Generate Training- and Test
-    Data](#generate-training--and-test-data)
-  - [Generate Training Data Folds](#generate-training-data-folds)
-- [Experiments](#experiments)
-  - [Prepare Experiments](#prepare-experiments)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-    - [Grid Search](#grid-search)
-    - [Bayesian Optimization](#bayesian-optimization)
-  - [k-Fold Cross Validation](#k-fold-cross-validation)
-  - [Nested Cross Validation](#nested-cross-validation)
-    - [Inner Grid Search](#inner-grid-search)
-    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
-  - [Holdout Test Dataset
-    Performance](#holdout-test-dataset-performance)
-    - [Predict Outcome in Holdout Test
-      Dataset](#predict-outcome-in-holdout-test-dataset)
-    - [Evaluate Performance on Holdout Test
-      Dataset](#evaluate-performance-on-holdout-test-dataset)
+# glmnet: Multiclass Classification
+
 
 ``` r
+# nolint start
 library(mlexperiments)
 library(mllrnrs)
 ```
@@ -115,7 +97,7 @@ learner_args <- list(
 # required for mlexperiments::MLCrossValidation and
 # mlexperiments::MLNestedCV
 predict_args <- list(type = "response", reshape = TRUE)
-performance_metric <- metric("bacc")
+performance_metric <- metric("ACC")
 performance_metric_args <- NULL
 return_models <- FALSE
 
@@ -266,9 +248,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance alpha      lambda      family type.measure standardize
-#> 1: Fold1   0.3672581   0.7 0.003092562 multinomial        class        TRUE
-#> 2: Fold2   0.3524351   0.7 0.003092562 multinomial        class        TRUE
-#> 3: Fold3   0.3700659   0.7 0.003092562 multinomial        class        TRUE
+#> 1: Fold1   0.5389785   0.7 0.003092562 multinomial        class        TRUE
+#> 2: Fold2   0.5101215   0.7 0.003092562 multinomial        class        TRUE
+#> 3: Fold3   0.5309140   0.7 0.003092562 multinomial        class        TRUE
 ```
 
 ## Nested Cross Validation
@@ -341,9 +323,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance      lambda alpha      family type.measure standardize
-#> 1: Fold1   0.3465038 0.006548214  0.90 multinomial        class        TRUE
-#> 2: Fold2   0.3475436 0.001710793  0.65 multinomial        class        TRUE
-#> 3: Fold3   0.3514970 0.038236018  0.10 multinomial        class        TRUE
+#> 1: Fold1   0.5268817 0.006548214  0.90 multinomial        class        TRUE
+#> 2: Fold2   0.4993252 0.001710793  0.65 multinomial        class        TRUE
+#> 3: Fold3   0.5268817 0.038236018  0.10 multinomial        class        TRUE
 ```
 
 ### Inner Bayesian Optimization
@@ -396,9 +378,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance     alpha      lambda      family type.measure standardize
-#> 1: Fold1   0.3652609 0.7000000 0.004817737 multinomial        class        TRUE
-#> 2: Fold2   0.3416288 0.4178147 0.017108341 multinomial        class        TRUE
-#> 3: Fold3   0.3467740 0.1000000 0.041963982 multinomial        class        TRUE
+#> 1: Fold1   0.5389785 0.7000000 0.004817737 multinomial        class        TRUE
+#> 2: Fold2   0.5168691 0.4178147 0.017108341 multinomial        class        TRUE
+#> 3: Fold3   0.5241935 0.1000000 0.041963982 multinomial        class        TRUE
 ```
 
 ## Holdout Test Dataset Performance
@@ -422,7 +404,109 @@ perf_glmnet <- mlexperiments::performance(
 )
 perf_glmnet
 #>    model performance
-#> 1: Fold1   0.3606304
-#> 2: Fold2   0.3603913
-#> 3: Fold3   0.3529292
+#> 1: Fold1   0.5339603
+#> 2: Fold2   0.5287356
+#> 3: Fold3   0.5256008
+```
+
+## Appendix I: Grid-Search with Target Weigths
+
+Here, `glmnet`’s
+[`weights`-argument](https://rdrr.io/cran/glmnet/man/glmnet.html) is
+used to rescale the case-weights during the training.
+
+``` r
+# define the target weights
+y_weights <- ifelse(train_y == "n", 0.8, ifelse(train_y == "ei", 1.2, 1))
+head(y_weights)
+#> [1] 1.2 1.2 0.0 0.8 0.8 0.0
+```
+
+``` r
+tuner_w_weights <- mlexperiments::MLTuneParameters$new(
+  learner = mllrnrs::LearnerGlmnet$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  strategy = "grid",
+  ncores = ncores,
+  seed = seed
+)
+
+tuner_w_weights$parameter_grid <- parameter_grid
+tuner_w_weights$learner_args <- c(
+  learner_args,
+  list(case_weights = y_weights)
+)
+tuner_w_weights$split_type <- "stratified"
+
+tuner_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+tuner_results_grid <- tuner_w_weights$execute(k = 3)
+#> 
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
+head(tuner_results_grid)
+#>    setting_id metric_optim_mean      lambda alpha      family type.measure standardize
+#>         <int>             <num>       <num> <num>      <char>       <char>      <lgcl>
+#> 1:          1         0.5428029 0.015786209  0.70 multinomial        class        TRUE
+#> 2:          2         0.5410926 0.005314924  0.90 multinomial        class        TRUE
+#> 3:          3         0.5425178 0.017000533  0.65 multinomial        class        TRUE
+#> 4:          4         0.5429929 0.027372552  0.10 multinomial        class        TRUE
+#> 5:          5         0.5422328 0.020387093  0.45 multinomial        class        TRUE
+#> 6:          6         0.5428979 0.034381521  0.05 multinomial        class        TRUE
+```
+
+## Appendix II: k-Fold Cross Validation with Target Weigths
+
+``` r
+validator_w_weights <- mlexperiments::MLCrossValidation$new(
+  learner = mllrnrs::LearnerGlmnet$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  fold_list = fold_list,
+  ncores = ncores,
+  seed = seed
+)
+
+# append the optimized setting from above with the newly created weights
+validator_w_weights$learner_args <- c(
+  tuner_w_weights$results$best.setting[-1]
+)
+
+validator_w_weights$predict_args <- predict_args
+validator_w_weights$performance_metric <- performance_metric
+validator_w_weights$performance_metric_args <- performance_metric_args
+validator_w_weights$return_models <- return_models
+
+validator_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+validator_results <- validator_w_weights$execute()
+#> 
+#> CV fold: Fold1
+#> 
+#> CV fold: Fold2
+#> 
+#> CV fold: Fold3
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
+head(validator_results)
+#>      fold performance      lambda alpha      family type.measure standardize
+#>    <char>       <num>       <num> <num>      <char>       <char>      <lgcl>
+#> 1:  Fold1   0.5456989 0.005314924   0.9 multinomial        class        TRUE
+#> 2:  Fold2   0.4736842 0.005314924   0.9 multinomial        class        TRUE
+#> 3:  Fold3   0.5040323 0.005314924   0.9 multinomial        class        TRUE
 ```

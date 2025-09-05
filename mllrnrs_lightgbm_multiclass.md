@@ -1,26 +1,8 @@
-- [Preprocessing](#preprocessing)
-  - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurations](#general-configurations)
-  - [Generate Training- and Test
-    Data](#generate-training--and-test-data)
-  - [Generate Training Data Folds](#generate-training-data-folds)
-- [Experiments](#experiments)
-  - [Prepare Experiments](#prepare-experiments)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-    - [Grid Search](#grid-search)
-    - [Bayesian Optimization](#bayesian-optimization)
-  - [k-Fold Cross Validation](#k-fold-cross-validation)
-  - [Nested Cross Validation](#nested-cross-validation)
-    - [Inner Grid Search](#inner-grid-search)
-    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
-  - [Holdout Test Dataset
-    Performance](#holdout-test-dataset-performance)
-    - [Predict Outcome in Holdout Test
-      Dataset](#predict-outcome-in-holdout-test-dataset)
-    - [Evaluate Performance on Holdout Test
-      Dataset](#evaluate-performance-on-holdout-test-dataset)
+# lightgbm: Multiclass Classification
+
 
 ``` r
+# nolint start
 library(mlexperiments)
 library(mllrnrs)
 ```
@@ -119,7 +101,7 @@ learner_args <- list(
 # required for mlexperiments::MLCrossValidation and
 # mlexperiments::MLNestedCV
 predict_args <- list(reshape = TRUE)
-performance_metric <- metric("bacc")
+performance_metric <- metric("ACC")
 performance_metric_args <- NULL
 return_models <- FALSE
 
@@ -386,9 +368,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
-#> 1: Fold1   0.9674260              0.8              0.6                8           0.1         14      66        -1      -1
-#> 2: Fold2   0.9534347              0.8              0.6                8           0.1         14      66        -1      -1
-#> 3: Fold3   0.9549840              0.8              0.6                8           0.1         14      66        -1      -1
+#> 1: Fold1   0.9663978              0.8              0.6                8           0.1         14      66        -1      -1
+#> 2: Fold2   0.9541161              0.8              0.6                8           0.1         14      66        -1      -1
+#> 3: Fold3   0.9610215              0.8              0.6                8           0.1         14      66        -1      -1
 #>     objective        metric num_class
 #> 1: multiclass multi_logloss         3
 #> 2: multiclass multi_logloss         3
@@ -757,9 +739,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth verbose
-#> 1: Fold1   0.9674260      62              0.8              0.6                8           0.1         14        -1      -1
-#> 2: Fold2   0.9506435      64              0.8              1.0               10           0.2          6        -1      -1
-#> 3: Fold3   0.9559827     100              0.6              0.6                8           0.1          6        -1      -1
+#> 1: Fold1   0.9663978      62              0.8              0.6                8           0.1         14        -1      -1
+#> 2: Fold2   0.9514170      64              0.8              1.0               10           0.2          6        -1      -1
+#> 3: Fold3   0.9610215     100              0.6              0.6                8           0.1          6        -1      -1
 #>     objective        metric num_class
 #> 1: multiclass multi_logloss         3
 #> 2: multiclass multi_logloss         3
@@ -815,9 +797,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves nrounds max_depth verbose
-#> 1: Fold1   0.9727424        0.2000000        0.2559232                2     0.1992638         20      52        -1      -1
-#> 2: Fold2   0.9494955        0.8293692        0.5664407                7     0.1203691         11      76        -1      -1
-#> 3: Fold3   0.9568462        0.4438889        0.3041453               10     0.1462295         11      67        -1      -1
+#> 1: Fold1   0.9731183        0.2000000        0.2559232                2     0.1992638         20      52        -1      -1
+#> 2: Fold2   0.9527665        0.8293692        0.5664407                7     0.1203691         11      76        -1      -1
+#> 3: Fold3   0.9623656        0.4438889        0.3041453               10     0.1462295         11      67        -1      -1
 #>     objective        metric num_class
 #> 1: multiclass multi_logloss         3
 #> 2: multiclass multi_logloss         3
@@ -845,7 +827,122 @@ perf_lightgbm <- mlexperiments::performance(
 )
 perf_lightgbm
 #>    model performance
-#> 1: Fold1   0.9596127
-#> 2: Fold2   0.9612778
-#> 3: Fold3   0.9583793
+#> 1: Fold1   0.9613375
+#> 2: Fold2   0.9602926
+#> 3: Fold3   0.9582027
+```
+
+## Appendix I: Grid-Search with Target Weigths
+
+Here, `lightgbm`’s
+[`weight`-argument](https://lightgbm.readthedocs.io/en/latest/R/reference/lgb.Dataset.html)
+is used to rescale the case-weights during the training.
+
+``` r
+# define the target weights
+y_weights <- ifelse(train_y == 1, 0.8, ifelse(train_y == 2, 1.2, 1))
+head(y_weights)
+#> [1] 1.2 1.2 0.0 0.8 0.8 0.0
+```
+
+``` r
+tuner_w_weights <- mlexperiments::MLTuneParameters$new(
+  learner = mllrnrs::LearnerLightgbm$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  strategy = "grid",
+  ncores = ncores,
+  seed = seed
+)
+
+tuner_w_weights$parameter_grid <- parameter_grid
+tuner_w_weights$learner_args <- c(
+  learner_args,
+  list(case_weights = y_weights)
+)
+tuner_w_weights$split_type <- "stratified"
+
+tuner_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+tuner_results_grid <- tuner_w_weights$execute(k = 3)
+#> 
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
+head(tuner_results_grid)
+#>    setting_id metric_optim_mean nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth
+#>         <int>             <num>   <int>            <num>            <num>            <num>         <num>      <num>     <int>
+#> 1:          1         0.1294454      29              0.6              0.6                4           0.2         18        -1
+#> 2:          2         0.1221349      51              0.8              1.0               10           0.2          6        -1
+#> 3:          3         0.2240799     100              0.8              0.8                4           0.1          2        -1
+#> 4:          4         0.1194221      75              1.0              0.8                4           0.1         10        -1
+#> 5:          5         0.1281037      32              1.0              0.6                6           0.2         18        -1
+#> 6:          6         0.1245721      60              1.0              1.0                8           0.1         14        -1
+#>    verbose  objective        metric num_class
+#>      <int>     <char>        <char>    <char>
+#> 1:      -1 multiclass multi_logloss         3
+#> 2:      -1 multiclass multi_logloss         3
+#> 3:      -1 multiclass multi_logloss         3
+#> 4:      -1 multiclass multi_logloss         3
+#> 5:      -1 multiclass multi_logloss         3
+#> 6:      -1 multiclass multi_logloss         3
+```
+
+## Appendix II: k-Fold Cross Validation with Target Weigths
+
+``` r
+validator_w_weights <- mlexperiments::MLCrossValidation$new(
+  learner = mllrnrs::LearnerLightgbm$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  fold_list = fold_list,
+  ncores = ncores,
+  seed = seed
+)
+
+# append the optimized setting from above with the newly created weights
+validator_w_weights$learner_args <- c(
+  tuner_w_weights$results$best.setting[-1]
+)
+
+validator_w_weights$predict_args <- predict_args
+validator_w_weights$performance_metric <- performance_metric
+validator_w_weights$performance_metric_args <- performance_metric_args
+validator_w_weights$return_models <- return_models
+
+validator_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+validator_results <- validator_w_weights$execute()
+#> 
+#> CV fold: Fold1
+#> 
+#> CV fold: Fold2
+#> 
+#> CV fold: Fold3
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
+head(validator_results)
+#>      fold performance nrounds bagging_fraction feature_fraction min_data_in_leaf learning_rate num_leaves max_depth verbose  objective
+#>    <char>       <num>   <int>            <num>            <num>            <num>         <num>      <num>     <int>   <int>     <char>
+#> 1:  Fold1   0.9704301      75                1              0.8                4           0.1         10        -1      -1 multiclass
+#> 2:  Fold2   0.9541161      75                1              0.8                4           0.1         10        -1      -1 multiclass
+#> 3:  Fold3   0.9610215      75                1              0.8                4           0.1         10        -1      -1 multiclass
+#>           metric num_class
+#>           <char>    <char>
+#> 1: multi_logloss         3
+#> 2: multi_logloss         3
+#> 3: multi_logloss         3
 ```

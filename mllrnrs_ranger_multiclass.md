@@ -1,26 +1,8 @@
-- [Preprocessing](#preprocessing)
-  - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurations](#general-configurations)
-  - [Generate Training- and Test
-    Data](#generate-training--and-test-data)
-  - [Generate Training Data Folds](#generate-training-data-folds)
-- [Experiments](#experiments)
-  - [Prepare Experiments](#prepare-experiments)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-    - [Grid Search](#grid-search)
-    - [Bayesian Optimization](#bayesian-optimization)
-  - [k-Fold Cross Validation](#k-fold-cross-validation)
-  - [Nested Cross Validation](#nested-cross-validation)
-    - [Inner Grid Search](#inner-grid-search)
-    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
-  - [Holdout Test Dataset
-    Performance](#holdout-test-dataset-performance)
-    - [Predict Outcome in Holdout Test
-      Dataset](#predict-outcome-in-holdout-test-dataset)
-    - [Evaluate Performance on Holdout Test
-      Dataset](#evaluate-performance-on-holdout-test-dataset)
+# ranger: Multiclass Classification
+
 
 ``` r
+# nolint start
 library(mlexperiments)
 library(mllrnrs)
 ```
@@ -111,7 +93,7 @@ learner_args <- list(probability = TRUE, classification = TRUE)
 # required for mlexperiments::MLCrossValidation and
 # mlexperiments::MLNestedCV
 predict_args <- list(reshape = TRUE)
-performance_metric <- metric("bacc")
+performance_metric <- metric("ACC")
 performance_metric_args <- NULL
 return_models <- FALSE
 
@@ -285,9 +267,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability classification
-#> 1: Fold1   0.4206685       500    4             9         9             0.8        TRUE           TRUE
-#> 2: Fold2   0.4011889       500    4             9         9             0.8        TRUE           TRUE
-#> 3: Fold3   0.4252033       500    4             9         9             0.8        TRUE           TRUE
+#> 1: Fold1   0.5739247       500    4             9         9             0.8        TRUE           TRUE
+#> 2: Fold2   0.5452092       500    4             9         9             0.8        TRUE           TRUE
+#> 3: Fold3   0.5685484       500    4             9         9             0.8        TRUE           TRUE
 ```
 
 ## Nested Cross Validation
@@ -414,9 +396,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability classification
-#> 1: Fold1   0.4505456      1000    6             1         9             0.5        TRUE           TRUE
-#> 2: Fold2   0.4162822      1000    6             1         9             0.5        TRUE           TRUE
-#> 3: Fold3   0.4508978      1000    6             1         9             0.5        TRUE           TRUE
+#> 1: Fold1   0.5846774      1000    6             1         9             0.5        TRUE           TRUE
+#> 2: Fold2   0.5452092      1000    6             1         9             0.5        TRUE           TRUE
+#> 3: Fold3   0.5712366      1000    6             1         9             0.5        TRUE           TRUE
 ```
 
 ### Inner Bayesian Optimization
@@ -467,9 +449,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance num.trees mtry min.node.size max.depth sample.fraction probability classification
-#> 1: Fold1   0.4470914      1000    6             1         9       0.5000000        TRUE           TRUE
-#> 2: Fold2   0.4419416       636    6             2        12       0.9378338        TRUE           TRUE
-#> 3: Fold3   0.4737314       388    6             5        14       0.7457303        TRUE           TRUE
+#> 1: Fold1   0.5793011      1000    6             1         9       0.5000000        TRUE           TRUE
+#> 2: Fold2   0.5411606       636    6             2        12       0.9378338        TRUE           TRUE
+#> 3: Fold3   0.5725806       388    6             5        14       0.7457303        TRUE           TRUE
 ```
 
 ## Holdout Test Dataset Performance
@@ -493,7 +475,105 @@ perf_ranger <- mlexperiments::performance(
 )
 perf_ranger
 #>    model performance
-#> 1: Fold1   0.4466305
-#> 2: Fold2   0.4601201
-#> 3: Fold3   0.4742046
+#> 1: Fold1   0.5757576
+#> 2: Fold2   0.5506792
+#> 3: Fold3   0.5726228
+```
+
+## Appendix I: Grid-Search with Target Weigths
+
+Here, `ranger`’s
+[`case.weights`-argument](https://rdrr.io/cran/ranger/man/ranger.html)
+is used to rescale the case-weights during the training.
+
+``` r
+# define the target weights
+y_weights <- ifelse(train_y == "n", 0.8, ifelse(train_y == "ei", 1.2, 1))
+head(y_weights)
+#> [1] 1.2 1.2 0.0 0.8 0.8 0.0
+```
+
+``` r
+tuner_w_weights <- mlexperiments::MLTuneParameters$new(
+  learner = mllrnrs::LearnerRanger$new(),
+  strategy = "grid",
+  ncores = ncores,
+  seed = seed
+)
+
+tuner_w_weights$parameter_grid <- parameter_grid
+tuner_w_weights$learner_args <- c(
+  learner_args,
+  list(case_weights = y_weights)
+)
+tuner_w_weights$split_type <- "stratified"
+
+tuner_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+tuner_results_grid <- tuner_w_weights$execute(k = 3)
+#> 
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
+head(tuner_results_grid)
+#>    setting_id metric_optim_mean num.trees  mtry min.node.size max.depth sample.fraction probability classification
+#>         <int>             <num>     <num> <num>         <num>     <num>           <num>      <lgcl>         <lgcl>
+#> 1:          1         0.4665865       500     2             9         5             0.5        TRUE           TRUE
+#> 2:          2         0.4656941       500     2             5         5             0.8        TRUE           TRUE
+#> 3:          3         0.4486635       500     4             9         9             0.5        TRUE           TRUE
+#> 4:          4         0.4809325      1000     2             9         1             0.5        TRUE           TRUE
+#> 5:          5         0.4809325       500     2             9         1             0.8        TRUE           TRUE
+#> 6:          6         0.4544915      1000     6             1         9             0.5        TRUE           TRUE
+```
+
+## Appendix II: k-Fold Cross Validation with Target Weigths
+
+``` r
+validator_w_weights <- mlexperiments::MLCrossValidation$new(
+  learner = mllrnrs::LearnerRanger$new(),
+  fold_list = fold_list,
+  ncores = ncores,
+  seed = seed
+)
+
+# append the optimized setting from above with the newly created weights
+validator_w_weights$learner_args <- c(
+  tuner_w_weights$results$best.setting[-1]
+)
+
+validator_w_weights$predict_args <- predict_args
+validator_w_weights$performance_metric <- performance_metric
+validator_w_weights$performance_metric_args <- performance_metric_args
+validator_w_weights$return_models <- return_models
+
+validator_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+validator_results <- validator_w_weights$execute()
+#> 
+#> CV fold: Fold1
+#> 
+#> CV fold: Fold2
+#> 
+#> CV fold: Fold3
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
+head(validator_results)
+#>      fold performance num.trees  mtry min.node.size max.depth sample.fraction probability classification
+#>    <char>       <num>     <num> <num>         <num>     <num>           <num>      <lgcl>         <lgcl>
+#> 1:  Fold1   0.5752688       500     2             5         9             0.5        TRUE           TRUE
+#> 2:  Fold2   0.5438596       500     2             5         9             0.5        TRUE           TRUE
+#> 3:  Fold3   0.5564516       500     2             5         9             0.5        TRUE           TRUE
 ```

@@ -1,26 +1,8 @@
-- [Preprocessing](#preprocessing)
-  - [Import and Prepare Data](#import-and-prepare-data)
-  - [General Configurations](#general-configurations)
-  - [Generate Training- and Test
-    Data](#generate-training--and-test-data)
-  - [Generate Training Data Folds](#generate-training-data-folds)
-- [Experiments](#experiments)
-  - [Prepare Experiments](#prepare-experiments)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-    - [Grid Search](#grid-search)
-    - [Bayesian Optimization](#bayesian-optimization)
-  - [k-Fold Cross Validation](#k-fold-cross-validation)
-  - [Nested Cross Validation](#nested-cross-validation)
-    - [Inner Grid Search](#inner-grid-search)
-    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
-  - [Holdout Test Dataset
-    Performance](#holdout-test-dataset-performance)
-    - [Predict Outcome in Holdout Test
-      Dataset](#predict-outcome-in-holdout-test-dataset)
-    - [Evaluate Performance on Holdout Test
-      Dataset](#evaluate-performance-on-holdout-test-dataset)
+# xgboost: Multiclass Classification
+
 
 ``` r
+# nolint start
 library(mlexperiments)
 library(mllrnrs)
 ```
@@ -117,7 +99,7 @@ learner_args <- list(
 # required for mlexperiments::MLCrossValidation and
 # mlexperiments::MLNestedCV
 predict_args <- list(reshape = TRUE)
-performance_metric <- metric("bacc")
+performance_metric <- metric("ACC")
 performance_metric_args <- NULL
 return_models <- FALSE
 
@@ -284,9 +266,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds      objective eval_metric
-#> 1: Fold1   0.4685501 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
-#> 2: Fold2   0.4179775 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
-#> 3: Fold3   0.4718162 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
+#> 1: Fold1   0.5645161 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
+#> 2: Fold2   0.5195682 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
+#> 3: Fold3   0.5618280 0.5356077        0.8312972                1     0.1099728        10      23 multi:softprob    mlogloss
 #>    num_class
 #> 1:         3
 #> 2:         3
@@ -360,9 +342,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance nrounds subsample colsample_bytree min_child_weight learning_rate max_depth      objective eval_metric
-#> 1: Fold1   0.4304667      30       0.8              0.8                5           0.1         5 multi:softprob    mlogloss
-#> 2: Fold2   0.3907826      33       0.8              0.8                5           0.1         5 multi:softprob    mlogloss
-#> 3: Fold3   0.4183769      25       0.6              1.0                1           0.1         5 multi:softprob    mlogloss
+#> 1: Fold1   0.5658602      30       0.8              0.8                5           0.1         5 multi:softprob    mlogloss
+#> 2: Fold2   0.5276653      33       0.8              0.8                5           0.1         5 multi:softprob    mlogloss
+#> 3: Fold3   0.5470430      25       0.6              1.0                1           0.1         5 multi:softprob    mlogloss
 #>    num_class
 #> 1:         3
 #> 2:         3
@@ -419,9 +401,9 @@ validator_results <- validator$execute()
 
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds      objective eval_metric
-#> 1: Fold1   0.4607781 0.7285277        0.8178568                1     0.1099728        10      18 multi:softprob    mlogloss
-#> 2: Fold2   0.4306211 0.5578915        0.7352097                1     0.1099728        10      24 multi:softprob    mlogloss
-#> 3: Fold3   0.4464739 0.5001911        0.8708509                1     0.1099728        10      19 multi:softprob    mlogloss
+#> 1: Fold1   0.5524194 0.7285277        0.8178568                1     0.1099728        10      18 multi:softprob    mlogloss
+#> 2: Fold2   0.5330634 0.5578915        0.7352097                1     0.1099728        10      24 multi:softprob    mlogloss
+#> 3: Fold3   0.5456989 0.5001911        0.8708509                1     0.1099728        10      19 multi:softprob    mlogloss
 #>    num_class
 #> 1:         3
 #> 2:         3
@@ -449,7 +431,117 @@ perf_xgboost <- mlexperiments::performance(
 )
 perf_xgboost
 #>    model performance
-#> 1: Fold1   0.4628262
-#> 2: Fold2   0.4503222
-#> 3: Fold3   0.4535445
+#> 1: Fold1   0.5621735
+#> 2: Fold2   0.5475444
+#> 3: Fold3   0.5464995
+```
+
+## Appendix I: Grid-Search with Target Weigths
+
+Here, `xgboost`’s
+[`weight`-argument](https://rdrr.io/cran/xgboost/man/setinfo.html) is
+used to rescale the case-weights during the training.
+
+``` r
+# define the target weights
+y_weights <- ifelse(train_y == 1, 0.8, ifelse(train_y == 2, 1.2, 1))
+head(y_weights)
+#> [1] 1.2 1.2 0.0 0.8 0.8 0.0
+```
+
+``` r
+tuner_w_weights <- mlexperiments::MLTuneParameters$new(
+  learner = mllrnrs::LearnerXgboost$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  strategy = "grid",
+  ncores = ncores,
+  seed = seed
+)
+
+tuner_w_weights$parameter_grid <- parameter_grid
+tuner_w_weights$learner_args <- c(
+  learner_args,
+  list(case_weights = y_weights)
+)
+tuner_w_weights$split_type <- "stratified"
+
+tuner_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+tuner_results_grid <- tuner_w_weights$execute(k = 3)
+#> 
+#> Parameter settings [============================>-------------------------------------------------------------------] 3/10 ( 30%)
+#> Parameter settings [=====================================>----------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [===============================================>------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [=========================================================>--------------------------------------] 6/10 ( 60%)
+#> Parameter settings [==================================================================>-----------------------------] 7/10 ( 70%)
+#> Parameter settings [============================================================================>-------------------] 8/10 ( 80%)
+#> Parameter settings [=====================================================================================>----------] 9/10 ( 90%)
+#> Parameter settings [===============================================================================================] 10/10 (100%)                                                                                                                                  
+
+head(tuner_results_grid)
+#>    setting_id metric_optim_mean nrounds subsample colsample_bytree min_child_weight learning_rate max_depth      objective
+#>         <int>             <num>   <int>     <num>            <num>            <num>         <num>     <num>         <char>
+#> 1:          1         0.9447465      27       0.6              0.8                5           0.2         1 multi:softprob
+#> 2:          2         0.9222842      33       1.0              0.8                5           0.1         5 multi:softprob
+#> 3:          3         0.9442046     100       0.8              0.8                5           0.1         1 multi:softprob
+#> 4:          4         0.9236826      20       0.6              0.8                5           0.2         5 multi:softprob
+#> 5:          5         0.9197338      35       1.0              0.8                1           0.1         5 multi:softprob
+#> 6:          6         0.9147754      46       0.8              0.8                5           0.1         5 multi:softprob
+#>    eval_metric num_class
+#>         <char>     <num>
+#> 1:    mlogloss         3
+#> 2:    mlogloss         3
+#> 3:    mlogloss         3
+#> 4:    mlogloss         3
+#> 5:    mlogloss         3
+#> 6:    mlogloss         3
+```
+
+## Appendix II: k-Fold Cross Validation with Target Weigths
+
+``` r
+validator_w_weights <- mlexperiments::MLCrossValidation$new(
+  learner = mllrnrs::LearnerXgboost$new(
+    metric_optimization_higher_better = FALSE
+  ),
+  fold_list = fold_list,
+  ncores = ncores,
+  seed = seed
+)
+
+# append the optimized setting from above with the newly created weights
+validator_w_weights$learner_args <- c(
+  tuner_w_weights$results$best.setting[-1]
+)
+
+validator_w_weights$predict_args <- predict_args
+validator_w_weights$performance_metric <- performance_metric
+validator_w_weights$performance_metric_args <- performance_metric_args
+validator_w_weights$return_models <- return_models
+
+validator_w_weights$set_data(
+  x = train_x,
+  y = train_y
+)
+
+validator_results <- validator_w_weights$execute()
+#> 
+#> CV fold: Fold1
+#> 
+#> CV fold: Fold2
+#> 
+#> CV fold: Fold3
+#> CV progress [========================================================================================================] 3/3 (100%)
+#>                                                                                                                                   
+
+head(validator_results)
+#>      fold performance nrounds subsample colsample_bytree min_child_weight learning_rate max_depth      objective eval_metric num_class
+#>    <char>       <num>   <int>     <num>            <num>            <num>         <num>     <num>         <char>      <char>     <num>
+#> 1:  Fold1   0.5631720      46       0.8              0.8                5           0.1         5 multi:softprob    mlogloss         3
+#> 2:  Fold2   0.5222672      46       0.8              0.8                5           0.1         5 multi:softprob    mlogloss         3
+#> 3:  Fold3   0.5510753      46       0.8              0.8                5           0.1         5 multi:softprob    mlogloss         3
 ```
